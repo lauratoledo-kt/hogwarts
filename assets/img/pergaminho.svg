@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="papel" cx="50%" cy="50%" r="70%">
+      <stop offset="0" stop-color="#f8eecf"/>
+      <stop offset=".6" stop-color="#ead39c"/>
+      <stop offset="1" stop-color="#c49b62"/>
+    </radialGradient>
+    <linearGradient id="rolo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbeccb"/>
+      <stop offset=".35" stop-color="#e6cd96"/>
+      <stop offset=".7" stop-color="#b48546"/>
+      <stop offset="1" stop-color="#f1dcaa"/>
+    </linearGradient>
+    <radialGradient id="ponta" cx="40%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#c79a55"/>
+      <stop offset=".7" stop-color="#7a4f20"/>
+      <stop offset="1" stop-color="#4a2e10"/>
+    </radialGradient>
+    <filter id="rugas" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="7"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.12  0 0 0 .35 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+
+  <!-- Folha de pergaminho com bordas rasgadas -->
+  <path d="M60 60 L940 60 L952 95 L938 130 L956 175 L944 215 L960 260 L940 300 L954 345 L942 390 L958 440 L944 485 L956 520 L940 560 L60 560 L44 520 L56 485 L42 440 L58 390 L46 345 L60 300 L40 260 L56 215 L44 175 L62 130 L48 95 Z"
+        fill="url(#papel)"/>
+  <path d="M60 60 L940 60 L952 95 L938 130 L956 175 L944 215 L960 260 L940 300 L954 345 L942 390 L958 440 L944 485 L956 520 L940 560 L60 560 L44 520 L56 485 L42 440 L58 390 L46 345 L60 300 L40 260 L56 215 L44 175 L62 130 L48 95 Z"
+        fill="#fff" filter="url(#rugas)" opacity=".5"/>
+
+  <!-- Manchas de envelhecimento -->
+  <g fill="#8a5a24" opacity=".12">
+    <ellipse cx="180" cy="200" rx="90" ry="50"/>
+    <ellipse cx="820" cy="420" rx="110" ry="60"/>
+    <ellipse cx="500" cy="300" rx="260" ry="120"/>
+  </g>
+
+  <!-- Rolo de cima -->
+  <rect x="8" y="18" width="984" height="84" rx="42" fill="url(#rolo)" stroke="#8a5a24" stroke-width="1.5"/>
+  <line x1="60" y1="60" x2="940" y2="60" stroke="#8a5a24" stroke-width="1" opacity=".35"/>
+
+  <!-- Rolo de baixo -->
+  <rect x="8" y="518" width="984" height="84" rx="42" fill="url(#rolo)" stroke="#8a5a24" stroke-width="1.5"/>
+  <line x1="60" y1="560" x2="940" y2="560" stroke="#8a5a24" stroke-width="1" opacity=".35"/>
+
+  <!-- Pontas enroladas em espiral -->
+  <g>
+    <circle cx="36" cy="60" r="42" fill="url(#ponta)"/>
+    <path d="M36 60 m-20 0 a20 20 0 1 1 20 20 a12 12 0 1 1 -12 -12" fill="none" stroke="#3a2410" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="964" cy="60" r="42" fill="url(#ponta)"/>
+    <path d="M964 60 m-20 0 a20 20 0 1 1 20 20 a12 12 0 1 1 -12 -12" fill="none" stroke="#3a2410" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="36" cy="560" r="42" fill="url(#ponta)"/>
+    <path d="M36 560 m-20 0 a20 20 0 1 1 20 20 a12 12 0 1 1 -12 -12" fill="none" stroke="#3a2410" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="964" cy="560" r="42" fill="url(#ponta)"/>
+    <path d="M964 560 m-20 0 a20 20 0 1 1 20 20 a12 12 0 1 1 -12 -12" fill="none" stroke="#3a2410" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

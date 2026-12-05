@@ -1,0 +1,321 @@
+/* Dashboard da diretoria (dashboard.php) */
+
+.dash-topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dash-filtro {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Cinzel', serif;
+}
+
+.dash-filtro select {
+    background: var(--pergaminho);
+    color: var(--tinta);
+    border: 1px solid var(--ouro);
+    border-radius: 4px;
+    padding: 6px 8px;
+    font: inherit;
+}
+
+/* Placar */
+.dash-placar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin: 18px 0 26px;
+}
+
+.kpi {
+    background: var(--pergaminho);
+    color: var(--tinta);
+    border: 2px solid var(--ouro);
+    border-radius: 6px;
+    padding: 14px 10px;
+    text-align: center;
+    box-shadow: var(--sombra);
+}
+
+.kpi-valor {
+    display: block;
+    font-family: 'MedievalSharp', cursive;
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.kpi-rotulo {
+    font-family: 'Cinzel', serif;
+    font-size: .85rem;
+}
+
+.alerta-kpi { border-color: var(--vinho-claro); }
+
+/* Grade de painéis */
+.grade-dash {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 18px;
+    margin-bottom: 40px;
+    align-items: stretch; /* cards de uma mesma linha têm a mesma altura */
+}
+
+/* Cards em coluna: o conteúdo ocupa o espaço e o rodapé fica sempre embaixo */
+.painel { display: flex; flex-direction: column; }
+.painel > .censo { flex: 1; align-items: center; }
+
+.rodape-card {
+    margin-top: auto;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(201, 162, 39, .3);
+    font-family: 'Crimson Text', serif;
+    color: #cbbf9f;
+}
+.rodape-card > span { text-transform: uppercase; letter-spacing: .06em; font-family: 'Cinzel', serif; font-size: .75rem; color: #a89878; }
+.rodape-card > strong { font-family: 'MedievalSharp', cursive; font-size: 1.4rem; color: var(--ouro); }
+
+.rodape-status {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    text-align: center;
+}
+.rodape-status div { display: flex; flex-direction: column; gap: 2px; }
+.rodape-status strong { font-size: 1.8rem; color: var(--pergaminho); }
+
+.painel {
+    background: rgba(28, 24, 21, .88);
+    border: 1px solid var(--ouro);
+    border-radius: 8px;
+    padding: 16px 18px;
+    box-shadow: var(--sombra);
+    color: var(--pergaminho);
+    min-width: 0;
+}
+
+.painel.l6  { grid-column: span 6; }
+.painel.l12 { grid-column: span 12; }
+
+.painel h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--ouro);
+    font-size: 1.15rem;
+    margin: 0 0 12px;
+    border-bottom: 1px solid rgba(201, 162, 39, .35);
+    padding-bottom: 6px;
+}
+
+.painel h2 small,
+.painel h4 small,
+.painel small {
+    font-family: 'Crimson Text', serif;
+    color: #b9a98a;
+    font-weight: normal;
+}
+
+.painel h4 {
+    font-family: 'Cinzel', serif;
+    color: var(--ouro);
+    margin: 14px 0 6px;
+    font-size: .95rem;
+}
+
+.vazio { color: #b9a98a; font-style: italic; }
+
+/* Ranking com barras */
+.ranking, .lista-simples { list-style: none; padding: 0; margin: 0; }
+
+.ranking li {
+    display: grid;
+    grid-template-columns: 40px minmax(170px, 1.2fr) 2fr 64px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.ranking.docentes li { grid-template-columns: minmax(170px, 1.3fr) 1.6fr 96px; }
+.ranking.docentes .valor { white-space: nowrap; font-size: 1.3rem; }
+.ranking.docentes .nome-casa { display: flex; flex-direction: column; line-height: 1.2; white-space: normal; }
+.ranking .posicao { font-family: 'MedievalSharp', cursive; color: var(--ouro); font-size: 1.3rem; }
+.ranking .nome-casa { font-family: 'Cinzel', serif; font-size: 1.05rem; white-space: nowrap; }
+.ranking .nome-casa .bolinha { margin-right: 8px; }
+.ranking .valor {
+    text-align: right;
+    font-family: 'MedievalSharp', cursive;
+    font-size: 1.5rem;
+    color: var(--pergaminho);
+    font-variant-numeric: tabular-nums;
+}
+
+.fonte {
+    font-family: 'Crimson Text', serif;
+    font-size: .85rem;
+    font-style: italic;
+    color: #a89878;
+    margin: -6px 0 14px;
+}
+.fonte code { font-style: normal; font-size: .8rem; color: var(--ouro); background: rgba(201, 162, 39, .1); padding: 0 4px; border-radius: 3px; }
+
+.barra {
+    display: block;
+    height: 16px;
+    background: rgba(244, 231, 197, .12);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.barra > span {
+    display: block;
+    height: 100%;
+    background: var(--ouro);
+    border-radius: 6px;
+}
+
+/* Gringotes */
+.lista-pontos { list-style: none; padding: 0; margin: 0; }
+
+.lista-pontos li {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 2px 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(201, 162, 39, .25);
+}
+
+.pontos-valor { font-family: 'MedievalSharp', cursive; color: #9be09b; grid-row: span 2; font-size: 1.2rem; }
+.pontos-valor.negativo { color: #ff8a8a; }
+.pontos-motivo { font-family: 'Crimson Text', serif; }
+.pontos-casa { font-family: 'Cinzel', serif; font-size: .85rem; }
+.lista-pontos small { grid-column: 2 / 4; color: #b9a98a; }
+
+/* Censo */
+.censo { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.censo svg { width: 260px; height: 260px; flex-shrink: 0; }
+.rosca-total { font-family: 'MedievalSharp', cursive; font-size: 30px; fill: var(--pergaminho); }
+.rosca-rotulo { font-size: 11px; fill: #b9a98a; font-family: 'Cinzel', serif; }
+
+.legenda { list-style: none; padding: 0; margin: 0; flex: 1; min-width: 200px; }
+.legenda li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+}
+.legenda li strong {
+    font-family: 'MedievalSharp', cursive;
+    font-size: 1.6rem;
+    color: var(--ouro);
+}
+.bolinha {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+    border: 1px solid rgba(0, 0, 0, .4);
+}
+
+/* Profeta e Coruja */
+.manchete { border-left: 3px solid var(--ouro); padding: 4px 10px; margin-bottom: 12px; }
+.manchete h3 { font-family: 'Cinzel', serif; margin: 0 0 4px; font-size: 1rem; color: var(--pergaminho); }
+.manchete p { margin: 0 0 4px; font-family: 'Crimson Text', serif; }
+.manchete.urgente { border-left-color: #ff5a5a; background: rgba(140, 20, 32, .25); }
+
+.coruja {
+    display: grid;
+    gap: 2px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    background: rgba(140, 20, 32, .3);
+    border: 1px solid var(--vinho-claro);
+    border-radius: 6px;
+}
+.coruja span { font-family: 'Crimson Text', serif; }
+
+/* Penseira: barras por mês */
+.penseira {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    align-items: end;
+    height: 220px;
+    border-bottom: 1px solid rgba(201, 162, 39, .4);
+    padding: 0 6px;
+}
+
+.mes { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.colunas { display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: 100%; }
+.col { width: 28%; border-radius: 4px 4px 0 0; min-height: 2px; }
+.col.alunos { background: var(--ouro); }
+.col.avisos { background: var(--vinho-claro); }
+.rotulo-mes { text-align: center; font-family: 'Cinzel', serif; font-size: .8rem; margin-top: 6px; }
+.legenda-penseira { font-size: .9rem; color: #b9a98a; margin: 8px 0 0; }
+
+/* Dementadores */
+.lista-alerta { list-style: none; padding: 0; margin: 0; }
+.lista-alerta li {
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    border-left: 3px solid #ff5a5a;
+    background: rgba(140, 20, 32, .2);
+    font-family: 'Crimson Text', serif;
+}
+
+/* Varinhas */
+.varinhas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.lista-simples li {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px dashed rgba(201, 162, 39, .25);
+    font-family: 'Crimson Text', serif;
+}
+.lista-comprimento { list-style: none; padding: 0; margin: 0; }
+.lista-comprimento li { display: flex; justify-content: space-between; padding: 4px 0; font-family: 'Crimson Text', serif; }
+
+/* Telas menores */
+@media (max-width: 960px) {
+    .dash-placar { grid-template-columns: repeat(2, 1fr); }
+    .painel.l6 { grid-column: span 12; }
+    .varinhas { grid-template-columns: 1fr; }
+    .penseira { height: 180px; }
+}
+
+/* Tela de lançamento de pontos (pontos.php) */
+.form-pontos form { display: grid; gap: 8px; max-width: 520px; }
+.form-pontos label { font-family: 'Cinzel', serif; color: var(--ouro); margin-top: 6px; }
+.form-pontos label small { font-family: 'Crimson Text', serif; color: #b9a98a; font-weight: normal; }
+.form-pontos input, .form-pontos select {
+    background: var(--pergaminho);
+    color: var(--tinta);
+    border: 1px solid var(--ouro);
+    border-radius: 4px;
+    padding: 8px 10px;
+    font: inherit;
+}
+.form-pontos .botao { justify-self: start; margin-top: 10px; }
+.botao.pequeno { padding: 4px 10px; font-size: .8rem; }
+
+.tabela-pontos { width: 100%; border-collapse: collapse; font-family: 'Crimson Text', serif; }
+.tabela-pontos th {
+    font-family: 'Cinzel', serif; color: var(--ouro); text-align: left;
+    border-bottom: 1px solid rgba(201, 162, 39, .4); padding: 8px 6px;
+}
+.tabela-pontos td { padding: 8px 6px; border-bottom: 1px dashed rgba(201, 162, 39, .2); vertical-align: middle; }
+.tabela-pontos .num { text-align: right; font-family: 'MedievalSharp', cursive; font-size: 1.1rem; }
+.tabela-pontos .positivo { color: #9be09b; }
+.tabela-pontos .negativo { color: #ff8a8a; }
+.tabela-pontos form { margin: 0; }

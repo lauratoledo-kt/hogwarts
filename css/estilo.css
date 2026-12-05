@@ -1,0 +1,343 @@
+/* ============================================================
+   Hogwarts · identidade visual medieval e mágica
+   ============================================================ */
+
+:root {
+    --vinho: #5a0c16;
+    --vinho-claro: #8c1420;
+    --ouro: #c9a227;
+    --pedra: #1c1815;
+    --pergaminho: #f4e7c5;
+    --tinta: #2d1f14;
+    --grifinoria: #7f0909;
+    --sonserina: #1a6b3c;
+    --corvinal: #0e4d92;
+    --lufa-lufa: #ecb939;
+    --sombra: 0 4px 12px rgba(0, 0, 0, .45);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--pergaminho);
+    background: radial-gradient(circle at top, #3d342d, var(--pedra) 70%) no-repeat fixed;
+    min-height: 100vh;
+}
+
+h1, h2, h3, .logo, .menu a, .botao, th {
+    font-family: 'Cinzel', Georgia, serif;
+}
+
+a { color: var(--ouro); }
+
+/* ---------- Topo e menu ---------- */
+.topo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    background: linear-gradient(#6b1020, var(--vinho));
+    border-bottom: 3px double var(--ouro);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'MedievalSharp', cursive;
+    font-size: 1.7rem;
+    color: var(--ouro);
+    text-decoration: none;
+    text-shadow: 0 2px 3px #000;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.menu a {
+    color: var(--pergaminho);
+    text-decoration: none;
+    font-size: .9rem;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+.menu a:hover { background: rgba(201, 162, 39, .25); }
+
+/* ---------- Conteúdo ---------- */
+.conteudo {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+}
+
+.hero {
+    text-align: center;
+    padding: 48px 16px;
+    background:
+        linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .65)),
+        repeating-linear-gradient(90deg, #4a3b2d 0 60px, #3d3026 60px 120px);
+    border: 3px double var(--ouro);
+    border-radius: 10px;
+    margin-bottom: 28px;
+    box-shadow: var(--sombra);
+}
+
+.hero h1 {
+    font-family: 'MedievalSharp', cursive;
+    font-size: 2.6rem;
+    color: var(--ouro);
+    margin: 0 0 10px;
+    text-shadow: 0 2px 4px #000;
+}
+
+.slogan {
+    font-style: italic;
+    font-size: 1.35rem;
+    margin: 0 0 8px;
+}
+
+.hero .tema {
+    font-size: 1rem;
+    opacity: .85;
+}
+
+.botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.botao {
+    display: inline-block;
+    background: linear-gradient(var(--vinho-claro), var(--vinho));
+    color: var(--ouro);
+    border: 2px solid var(--ouro);
+    padding: 9px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: .9rem;
+}
+
+.botao:hover { filter: brightness(1.15); }
+
+.botao.secundario {
+    background: transparent;
+    color: var(--pergaminho);
+    border-color: var(--pergaminho);
+}
+
+.botao.perigo { background: #7a0000; color: #fff; }
+
+.barra-voltar { margin: 0 0 16px; }
+
+.secao { margin: 34px 0; }
+
+.secao > h2 {
+    color: var(--ouro);
+    border-bottom: 1px solid var(--ouro);
+    padding-bottom: 6px;
+    margin-bottom: 18px;
+}
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+/* ---------- Cartões em estilo pergaminho ---------- */
+.cartao {
+    background: var(--pergaminho);
+    color: var(--tinta);
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: var(--sombra);
+    border: 1px solid #8a6d2b;
+}
+
+.cartao h3 {
+    margin: 0 0 8px;
+    color: var(--vinho);
+}
+
+.cartao p { margin: 6px 0; }
+
+.cartao.topo-cor { border-top-width: 8px; border-top-style: solid; }
+
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: .85rem;
+    text-shadow: 0 1px 2px #000;
+}
+
+.texto-pergaminho {
+    background: var(--pergaminho);
+    color: var(--tinta);
+    padding: 20px 24px;
+    border-radius: 8px;
+    box-shadow: var(--sombra);
+}
+
+.texto-pergaminho h3 { color: var(--vinho); margin-top: 18px; }
+
+.texto-pergaminho ul { padding-left: 20px; }
+
+/* ---------- Alertas ---------- */
+.alerta {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.alerta ul { margin: 6px 0 0; padding-left: 20px; font-weight: 400; }
+
+.alerta.sucesso { background: #1f4d2b; color: #d9f5df; border: 1px solid #3e9c5a; }
+.alerta.erro    { background: #5a1111; color: #ffd7d7; border: 1px solid #c04545; }
+.alerta.aviso   { background: #5a4a11; color: #fff1c2; border: 1px solid var(--ouro); }
+
+/* ---------- Filtros ---------- */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+    background: rgba(0, 0, 0, .4);
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    border: 1px solid var(--ouro);
+}
+
+.filtros label { color: var(--pergaminho); }
+
+/* ---------- Formulários ---------- */
+label {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+}
+
+input, select {
+    padding: 9px 10px;
+    border: 1px solid #8a6d2b;
+    border-radius: 5px;
+    font: inherit;
+    background: #fffaf0;
+    color: var(--tinta);
+    min-width: 0;
+}
+
+.formulario {
+    background: var(--pergaminho);
+    color: var(--tinta);
+    padding: 22px;
+    border-radius: 8px;
+    box-shadow: var(--sombra);
+    max-width: 640px;
+    display: grid;
+    gap: 14px;
+}
+
+.formulario .botao { justify-self: start; }
+
+.formulario .botao, .filtros .botao {
+    background: linear-gradient(var(--vinho-claro), var(--vinho));
+    color: var(--ouro);
+}
+
+/* Botão secundário dentro de formulário (fundo claro de pergaminho): texto escuro e legível */
+.formulario .botao.secundario,
+.filtros .botao.secundario {
+    background: transparent;
+    color: var(--tinta);
+    border-color: var(--tinta);
+}
+
+.ajuda { font-weight: 400; font-size: .9rem; opacity: .8; }
+
+/* ---------- Tabelas ---------- */
+.tabela-wrap { overflow-x: auto; }
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--pergaminho);
+    color: var(--tinta);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+}
+
+.tabela th, .tabela td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #c8b07a;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.tabela th {
+    background: var(--vinho);
+    color: var(--ouro);
+    font-size: .9rem;
+}
+
+.tabela .acoes { white-space: nowrap; }
+
+.tabela .acoes a { margin-right: 8px; color: var(--vinho); font-weight: 700; }
+
+.resumo { opacity: .85; margin: 6px 0 12px; }
+
+/* ---------- Paginação ---------- */
+.paginacao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin: 22px 0;
+}
+
+.paginacao a {
+    padding: 6px 12px;
+    background: var(--pergaminho);
+    color: var(--tinta);
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.paginacao a.atual { background: var(--ouro); font-weight: 700; }
+
+/* ---------- Rodapé ---------- */
+.rodape {
+    text-align: center;
+    padding: 18px;
+    border-top: 1px solid var(--ouro);
+    opacity: .8;
+    font-size: .9rem;
+}
+
+.rodape p { margin: 0; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+    .hero h1 { font-size: 1.9rem; }
+    .topo { padding: 12px 14px; }
+    .tabela th, .tabela td { padding: 8px; font-size: .95rem; }
+    .formulario { padding: 16px; }
+}
